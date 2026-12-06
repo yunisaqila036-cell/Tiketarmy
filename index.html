@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiket Bangtan ST</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Tombol ☰ hanya tampil di layar HP (F3) -->
+  <button id="btnMenu" class="btn-menu" aria-label="Buka menu">☰</button>
+
+  <!-- Panel samping: menu vertikal yang selalu tampil di semua halaman (F1) -->
+  <aside class="panel" id="panel">
+    <div class="logo">⚽ Tiket<span>Bangtan</span></div>
+    <ul class="menu">
+      <li><a href="#" data-page="beranda">Beranda</a></li>
+      <li>
+        <a href="#" data-page="katalog" id="linkKatalog">Tiket ▾</a>
+        <!-- Submenu bertingkat di dalam panel, dibuka-tutup dengan JavaScript (F2) -->
+        <ul class="submenu tersembunyi" id="submenu">
+          <li><a href="#" data-kat="Semua">Semua</a></li>
+          <li><a href="#" data-kat="Ekonomi">Ekonomi</a></li>
+          <li><a href="#" data-kat="Tribun">Tribun</a></li>
+          <li><a href="#" data-kat="VIP">VIP</a></li>
+          <li><a href="#" data-kat="VVIP">VVIP</a></li>
+        </ul>
+      </li>
+      <li><a href="#" data-page="form">Beli Tiket</a></li>
+      <li><a href="#" data-page="data">Data Pembeli</a></li>
+      <li><a href="#" data-page="info">Info</a></li>
+    </ul>
+
+    <!-- Jam dan tombol tema: ada di panel, jadi tampil di semua halaman -->
+    <div class="panel-bawah">
+      <p id="jam" class="jam"></p>
+      <p id="tanggalPanel" class="tanggal-panel"></p>
+      <button id="btnTema">🌙 Mode Gelap</button>
+    </div>
+  </aside>
+
+  <div class="isi">
+    <!-- Lima halaman: hanya satu yang tampil, lainnya diberi kelas "tersembunyi" -->
+    <main>
+
+      <!-- Halaman 1: Beranda -->
+      <section id="beranda">
+        <h1 id="sapaan">Selamat datang!</h1>
+        <p id="tanggal"></p>
+        <p>Beli tiket pertandingan sepak bola favoritmu dengan mudah dan tanpa antre.</p>
+        <!-- Tiga kotak statistik, angkanya diisi JavaScript -->
+        <div class="statistik">
+          <div class="stat"><span>Jenis tiket</span><strong id="statItem">0</strong></div>
+          <div class="stat"><span>Pesanan tersimpan</span><strong id="statData">0</strong></div>
+          <div class="stat"><span>Total penjualan</span><strong id="statTotal">Rp0</strong></div>
+        </div>
+        <button id="btnAjakan">Beli Tiket Sekarang</button>
+      </section>
+
+      <!-- Halaman 2: Katalog (daftar tiket diisi JavaScript dari array) -->
+      <section id="katalog" class="tersembunyi">
+        <h1>Daftar Tiket Pertandingan</h1>
+        <input type="text" id="cari" placeholder="Cari pertandingan...">
+        <p id="ketKatalog"></p>
+        <div id="wadahTiket"></div>
+      </section>
+
+      <!-- Halaman 3: Form pembelian -->
+      <section id="form" class="tersembunyi">
+        <h1>Form Pembelian Tiket</h1>
+        <div class="dua-kolom">
+          <!-- Kolom kiri: isian -->
+          <div class="kartu">
+            <label for="nama">Nama pembeli</label>
+            <input type="text" id="nama" placeholder="Nama lengkap" maxlength="40">
+
+            <label for="hp">Nomor HP</label>
+            <input type="tel" id="hp" placeholder="08xxxxxxxxxx" maxlength="13">
+
+            <label for="pilihTiket">Pertandingan dan kelas</label>
+            <select id="pilihTiket"></select>
+
+            <label for="jumlah">Jumlah tiket (1-10)</label>
+            <input type="number" id="jumlah" value="1" min="1" max="10">
+
+            <label>Merchandise (boleh pilih lebih dari satu)</label>
+            <div id="grupMerch" class="radio-baris"></div>
+
+            <!-- Pesan kesalahan validasi -->
+            <div id="pesanError" class="hasil salah tersembunyi"></div>
+            <button id="btnSimpan">Simpan Pesanan</button>
+          </div>
+
+          <!-- Kolom kanan: rincian biaya otomatis -->
+          <div class="kartu">
+            <h3>Rincian Biaya</h3>
+            <div id="rincian" class="hasil">Pilih tiket untuk melihat rincian.</div>
+          </div>
+        </div>
+
+        <!-- Pesan sukses dan tombol menuju halaman Data -->
+        <div id="sukses" class="hasil tersembunyi">
+          Pesanan berhasil disimpan!
+          <button id="btnLihatData">Lihat Data</button>
+        </div>
+      </section>
+
+      <!-- Halaman 4: Data tiket terjual -->
+      <section id="data" class="tersembunyi">
+        <h1>Data Pembeli</h1>
+        <div class="tabel-wadah">
+          <table>
+            <thead>
+              <tr><th>No</th><th>Nama</th><th>Tiket</th><th>Jumlah</th><th>Total</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="isiTabel"></tbody>
+          </table>
+        </div>
+        <!-- Ringkasan dan rekap tiket terjual / sisa diisi JavaScript -->
+        <div id="ringkasan" class="hasil"></div>
+      </section>
+
+      <!-- Halaman 5: Info -->
+      <section id="info" class="tersembunyi">
+        <h1>Tentang Kami</h1>
+        <p>Tiket Army Fun adalah loket tiket pertandingan sepak bola untuk suporter di Rajabasa dan sekitarnya.</p>
+
+        <h3>Jam Buka dan Kontak</h3>
+        <p>Senin - Sabtu, 08.00 - 22.00 WIB<br>
+           Alamat: Jl. Haji Komarudin Gatam 1 Blok G No.1, Rajabasa Raya<br>
+           WhatsApp: 085658907230</p>
+
+        <!-- FAQ: klik pertanyaan untuk membuka atau menutup jawaban -->
+        <h3>Tanya Jawab (FAQ)</h3>
+        <button class="faq-judul">Bagaimana cara membeli tiket?</button>
+        <div class="faq-isi tersembunyi">Pilih tiket di menu Tiket, tekan Pilih, isi form, lalu simpan pesanan.</div>
+        <button class="faq-judul">Apakah ada biaya tambahan?</button>
+        <div class="faq-isi tersembunyi">Ada biaya layanan 5%. Pembelian 5 tiket atau lebih mendapat diskon 10%.</div>
+        <button class="faq-judul">Bagaimana jika tiket habis?</button>
+        <div class="faq-isi tersembunyi">Tiket yang habis ditandai "Habis" di daftar tiket dan tidak bisa dipilih. Stok kembali jika pesanan dihapus.</div>
+        <button class="faq-judul">Bisakah pesanan dibatalkan?</button>
+        <div class="faq-isi tersembunyi">Bisa. Hapus pesanan di halaman Data Pembeli sebelum hari pertandingan.</div>
+      </section>
+    </main>
+
+    <!-- Footer: tahun diisi otomatis oleh JavaScript (F13) -->
+    <footer>&copy; <span id="tahun"></span> Tiket Army Fun &middot; YUNI SAKILA ALKHALIK &middot; NIM 26781152</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
